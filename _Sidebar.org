@@ -1,3 +1,5 @@
-* [[https://github.com/e-matteson/pipit-keyboard/wiki][Home]]
-* [[https://github.com/e-matteson/pipit-keyboard/wiki/Running-the-code][Running the code]]
-** [[https://github.com/e-matteson/pipit-keyboard/wiki/Configuration][Configuration]]
+*** [[https://github.com/e-matteson/pipit-keyboard/wiki][Home]]
+*** [[https://github.com/e-matteson/pipit-keyboard/wiki/Running-the-code][Running the code]]
+- [[https://github.com/e-matteson/pipit-keyboard/wiki/Configuration][Configuration]]
+*** [[https://github.com/e-matteson/pipit-keyboard/wiki/Building-the-keyboard][Building the keyboard]]
+*** https://github.com/e-matteson/pipit-keyboard/wiki/Related-projects
