@@ -3,13 +3,26 @@ Welcome to the pipit-keyboard wiki!
 Here you can find instructions for configuring and running the pipit keyboard firmware.
 In the future, there will also be a guide for assembling your own keyboard.
 
-* Overview
+** Overview
 
 The pipit keyboard is a small, ergonomic chording keyboard with only 24 switches. Common letters are typed by pressing a single switch, and rarer letters are typed by pressing 2 switches at once - like playing a piano chord. The keyboard also stores a customizable dictionary of 4000+ words and macros that can each be entered with a single chord.
 
 You can change the keymap, dictionary, and other settings by editing simple text files. You then run the configuration tool once to generate updated firmware, and then load the new firmware onto the keyboard's microcontroller.
 
-* Contents
 
-** [[Requirements][Requirements]]
-# How to install the required
+** Features
+
+- Type individual letters by pressing 1 or 2 switches.
+- Chord entire words by pressing all the letters in the word at once. You can specify which anagram you want by pressing an anagram modifier at the same time, or by cycling through a list of anagrams afterwards.
+- Delete whole words at once by pressing the "delete word" chord.
+- Use macros to automate common typing tasks.
+- Switch between keyboard layouts on-the-fly: for example, between a typing layout and a one-handed layout full of photoshop hotkeys.
+- Choose between a wired USB or wireless bluetooth connection.
+- Get typing feedback or battery status from a multi-color LED.
+
+TODO ergonomics of the hardware
+
+** Limitations
+- The max typing speed for individual letters is probably slower than a normal keyboard (but the max speed for word-chording is probably faster).
+- You need to remember which words require anagram modifiers, or cycle through them afterwards. But because you can customize the dictionary, this isn't too annoying.
+- Chording keyboards are no good for gaming. I might add a non-chording mode for gaming, someday.
