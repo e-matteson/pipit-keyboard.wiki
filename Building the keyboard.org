@@ -1,0 +1,11 @@
+* Hardware requirements
+The firmware is compatible with several varieties of arduino-compatible ARM microcontroller boards. It currently suppports the =Adafruit Feather BLE M0= (for a wireless keyboard) and the =Teensy LC= (for a wired keyboard), and support for the =Teensy 3= is planned.
+
+The keyboard must use a standard switch matrix circuit. Each switch must have a diode to prevent ghosting.
+
+TODO draw a schematic of the switch matrix
+
+The firmware can optionally use a multi-color RGB LED to provide feedback, show the battery level, etc.
+
+TODO add detailed instructions and CAD files for building the keyboard.
+

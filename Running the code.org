@@ -1,0 +1,39 @@
+* Running the code
+
+After the keyboard has been programmed, it acts like a normal USB or bluetooth keyboard and should work with any type of computer. However, you will need to install rust to configure the keyboard, and install the Arduino IDE to program the keyboard.
+
+** Install requirements
+
+*** pipit-config
+Install rust, following instructions from the [[https://www.rust-lang.org][rust website]].
+
+The configuration tool has been tested only on Linux, but should also work fine on Mac OS. It might work on Windows, but the installation instructions would be different.
+
+
+*** pipit-firmware
+- Arduino IDE
+- *if using the* =Teensy LC=: the [[https://www.pjrc.com/teensy/teensyduino.html][Teensyduino]] add-on to the Arduino IDE
+- *if using the* =Adafruit Feather BLE M0=: SAMD support installed through the arduino boards manager ([[https://learn.adafruit.com/adafruit-feather-m0-bluefruit-le/using-with-arduino-ide][see adafruit's instructions]])
+
+(tested with Arduino 1.6.7 and Teensyduino 1.27)
+
+
+** Running
+
+First, clone the repository:
+=$ git clone https://github.com/e-matteson/pipit-keyboard.git && cd pipit-keyboard=
+
+Build the pipit-config tool:
+=$ cargo build=
+
+Optionally, [[Configuration][configure the keyboard]] by editing =settings/settings.toml=.
+
+Run the pipit-config tool:
+=$ cargo run=
+
+Open =pipit-firmware/pipit-firmware.ino= in the Arduino IDE.
+
+Select the type of microcontroller from the =Tools/Board= menu.
+- When using the Teensy LC, set =Tools/USB Type= to "Serial + Keyboard + Mouse + Joystick".
+
+Connect the microcontroller to the computer with a USB cable, and click the arrow to upload the firmware.

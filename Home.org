@@ -1,1 +1,15 @@
 Welcome to the pipit-keyboard wiki!
+
+Here you can find instructions for configuring and running the pipit keyboard firmware.
+In the future, there will also be a guide for assembling your own keyboard.
+
+* Overview
+
+The pipit keyboard is a small, ergonomic chording keyboard with only 24 switches. Common letters are typed by pressing a single switch, and rarer letters are typed by pressing 2 switches at once - like playing a piano chord. The keyboard also stores a customizable dictionary of 4000+ words and macros that can each be entered with a single chord.
+
+You can change the keymap, dictionary, and other settings by editing simple text files. You then run the configuration tool once to generate updated firmware, and then load the new firmware onto the keyboard's microcontroller.
+
+* Contents
+
+** [[Requirements][Requirements]]
+# How to install the required
