@@ -1,4 +1,7 @@
-* Hardware requirements
+*This section is incomplete and out-dated. Check back later for a better guide.*
+
+
+** Hardware requirements
 The firmware is compatible with several varieties of arduino-compatible ARM microcontroller boards. It currently suppports the =Adafruit Feather BLE M0= (for a wireless keyboard) and the =Teensy LC= (for a wired keyboard), and support for the =Teensy 3= is planned.
 
 The keyboard must use a standard switch matrix circuit. Each switch must have a diode to prevent ghosting.
@@ -7,5 +10,194 @@ TODO draw a schematic of the switch matrix
 
 The firmware can optionally use a multi-color RGB LED to provide feedback, show the battery level, etc.
 
-TODO add detailed instructions and CAD files for building the keyboard.
 
+** Print plastic frame
+I 3d printed the frames in PLA on a makerbot replicator, at low resolution (0.3mm layer height? TODO check). The critical dimensions came out a little too small, so I scaled the frames up to 102% before printing. The 2 separate little cover pieces were printed at 100%.
+
+The STL files will be made available in a separate repository.
+
+** Assemble wooden parts
+
+*** MATERIALS
+- 2 wooden bases (same shape as plastic frame)
+- 4 wooden disks
+- 2 leg strap tops
+- 2 leg strap bottoms
+- 12 magnets (TODO dimensions)
+- 4 sheet steel squares (TODO dimensions)
+- roll of 1" wide velcro
+- 5-minute epoxy
+- wood glue (you could probably use epoxy for everything, instead of wood glue, if you really want)
+- nitrile gloves
+- scrap wood
+- scrap paper
+
+
+*** TOOLS
+- knife/razor/sandpaper
+- clamps
+- permanent
+- disposable stick and surface for mixing epoxy
+- optional: sewing machine
+
+*** Epoxy magnets into wooden disks
+It is important that the wood disk be very flat and the magnets be flush with the wood surface, or the mounts will be weak and wobbly.
+
+- Mark which sides of the disks will be on the inside when you glue pairs of them together.
+
+- Count out 3 magnets for each disk, and mark one pole of each with a permanent marker.
+
+- Stack scrap wood, then metal squares, then scrap paper, then wooden disks (with the "inside" marking facing up).
+
+- Mix some epoxy, and spread it inside the 3 larger holes of each disk.
+
+- Place a magnet in each hole, paying attention the pole markings. For each individual disk, all the marks should face the same way. For each pair of disks, one should face up and one should face down. That way the combined pair will have a north pole on one side and a south pole on the other.
+
+- Make sure the hole is filled with epoxy, and there aren't big gaps around the magnet. Carefully scrape away excess epoxy from the top of the wooden disk.
+
+- Layer a piece of scrap paper over the disk, and then a piece of scrap wood, and then clamp either side.
+
+- Let cure for a few hours, then unclamp, slide the metal away, and peel off the paper. Scrap/cut away paper and epoxy until both sides of disk are fairly smooth. Keep away from other magnetic things until it has continued curing for 24 hours.
+
+*** Glue disk pairs together
+- Thoroughly scrape/sand away the remaining paper and epoxy from both sides of the disks, until they can lie flat against each other with no gap in between. Clean dust etc off the surface of the disks.
+
+- Spread a very thin layer of wood glue on one of the two disks (on the side marked "inside"). Press it against the other, with the magnets and the empty 4th hole aligned. Wipe away excess glue that squeezes out the sides.
+
+- Clamp the disks tightly between 2 pieces of scrap wood, and  let dry for however long the wood glue container tells you to.
+
+- Once dry, you can sand the circumference of the disks until excess glue is removed and they fit snugly in the base and leg-mount holes.
+
+
+*** Epoxy metal squares to wooden bases and leg-mounts
+- Make sure the wooden disks fit snugly in the wooden base holes and leg-mount holes. If not, sand things to get the sizing right before continuing.
+
+- Line up the metal square over the circular hole, and mark the corners on the wood.
+
+- Scratch up the metal and wood where they'll be glued (with sandpaper, file, or the corner of another square of metal).
+
+- Mix a little bit of epoxy. Spread a thin layer on the wood underneath where the metal will go. Press the metal square into place over the hole. Be careful not to wiggle it around too much, or you'll get lots of epoxy on the exposed metal in the hole. Wipe up epoxy any that gets into the hole.
+
+- Sandwich the wood and metal between pieces of scrap paper, and then between pieces of scrap wood, and then clamp the scrap wood together securely. Don't overtighten the clamps, or too much epoxy could get squeezed out of the joint.
+
+- Wait a few hours for the epoxy to partially cure, then unclamp it and peel off the paper. Be a little gentle with the epoxy joint. Scrape any excess epoxy from the bottom or sides of the hole, with the corner of another metal square or something similar.
+
+- Let cure for 24 hours before using it.
+
+*** Assemble leg-mounts
+- Epoxy the top half of the leg-mount (with metal square already attached) to the bottom half. Clamp between scrap wood and let cure.
+
+- Attach short pieces of hook-velcro to the strap slots on both sides of the leg mount, with thread or glue.
+
+- Cut a long piece of loop-velcro to serve as a strap.
+** Print keycaps
+These require higher resolution than most desktop 3d printers are capable of. I recommend ordering them from a 3d printing service that can do laser-sintered nylon.
+
+*** MATERIALS
+- optional: fabric dye (for nylon)
+- optional: nail polish
+*** TOOLS
+- optional: sandpaper
+
+*** Order caps from Shapeways
+- Get the keycap STL file, upload to Shapeways.
+- Select "White Strong & Flexible".
+- Add a sintershell (from the "part count" tab) to reduce handling costs.
+- If using the narrow-spacing model, ignore warnings about thin edges.
+- Place order.
+
+*** Clean up keycaps
+- Remove from sintershell
+- If using the narrow-spacing model, optionally sand the sharp keycap edges.
+- Remove loose powder from surfaces. Maybe wash? TODO
+
+*** Paint or dye keycaps
+- Unless you want them to be white/finger-dirt colored, use either fabric dye or nail polish to color them.
+- TODO detailed instructions
+
+** Wire the electronics
+
+TODO schematics, pin numbers for various microcontrollers, detailed instructions
+TODO custom PCBs
+
+*** MATERIALS
+- 1 microcontroller board (teensy LC, adafruit feather ble m0, or maybe teensy 3.6)
+- 1 piece of protoboard
+- 1 set of female and male headers (to fit the microcontroller layout)
+- 2 rj45 jacks (through-hole)
+- 1 LED (RGB, common cathode)
+- 3 transistors (TODO part number)
+- 1 ?ohm resistor
+- 1 ?ohm resistor
+- 1 ?ohm resistor
+- stranded wire (TODO what gauge?)
+- micro USB cable
+- heat shrink tubing?
+
+*** TOOLS
+- soldering iron + solder (lead solder is easier to use, but neurotoxic...)
+- wire strippers
+- diagonal/flush cutter (for trimming bits of wire that stick out after soldering)
+- multimeter / connectivity tester (for checking for shorts, and remembering how you wired the rj45 jacks)
+- computer running the arduino IDE (with any necessary board-specific extensions)
+
+*** Cut protoboard
+to fit the microcontroller
+*** Solder headers to the microcontroller and protoboard
+short headers might always be necessary because of the case design?
+*** Wire the rows, with diodes
+TODO
+Diodes must be consistent. Mirroring the circuit for each half is recommended.
+*** Wire the columns
+TODO
+*** Connect the right side switches to the ethernet jack
+*** Connect the left side ethernet jack to the protoboard
+The order of row/column pins doesn't matter much, because you can remap them in the firmware.
+*** Connect the right side switches to the protoboard
+The 3 rows from each hand should share the same 3 row pins
+*** Solder the LED driver circuit onto the protoboard
+TODO
+*** Connect the LED to the driver circuit
+Use heat shrink or something for the LED leads.
+
+Better to put resistors on the board if you can fit them, or connecting them to the LED leads should work too (if you have good strain relief).
+
+Sand the LED, to diffuse light.
+*** Double check, and then test
+- With the protoboard unplugged from the microcontroller, use the multimeter's beeping connectivity setting to check for shorts between pairs of pins on the protoboard.
+
+- Edit the row and column pins and =kmap_format= in the firmware settings. Set ~debug_messages=2~ to enable helpful messages. Run the python script. Open =pipit-firmware.ino= in the arduino IDE, and verify that it compiles.
+
+- Connect the protoboard, connect the usb cable, and upload the firmware. Open the serial monitor. Try pressing some switches.
+*** Troubleshooting:
+- If the wrong letters show up, you need to edit the =kmap_format= setting. Use ~debug_messages=2~ to see the row and column indices of pressed switches.
+
+- If some switches don't produce any letters, check if =row_pins= and =column_pins= match your wiring. If all of your diodes are backwards, swapping rows and columns in the firmware should fix it. If only some of your diodes are backward, you'll need to rewire them.
+
+- If no debugging messages printed on the serial monitor, make sure =debug_messages= is set to 2, and the correct port is selected in the arduino IDE menu.
+
+- If debugging messages still don't appear when a switch is pressed, or they suddenly stop appearing altogether, the firmware may have crashed. Submit an issue on github.
+
+- If the messages say that a switch was pressed, but no letter was ever typed, there may be a problem with the timer functionality. Submit an issue on github.
+
+- If nothing happens (or something weird happens), check your wiring (are the diodes backward?) and either submit a github issue or start debugging it yourself.
+
+** Final assembly
+*** MATERIALS
+- hot glue
+- ethernet cable
+
+*** Put everything in the frame
+- Push the LED through the hole in the back of the frame, from the inside. It should stay in place with friction - if not, lightly hot glue it.
+
+- Place main switches, thumb cluster switches, and pull-switch in the frame. Tack in place with as little hot glue as possible.
+
+- Place the little plastic cover over the opening under the pull-switch. Tack in place with hot glue.
+
+- Place microcontroller+protoboard in the compartment, with the USB port aligned with the access hole. Figure out how to wedge it in place (with hot glue, wood scraps, cardboard etc) so that it won't move when you plug in a USB cable. Ideally it should still be possible to remove the microcontroller from the frame without too much trouble, in case you need to make modifications.
+
+- Arrange the wire bundles so they fit neatly inside the frame.
+
+- Hot glue the ethernet jack into its housing. If you're using a retractable ethernet cable, considering flipping one of the jacks upside-down, so the cable won't need to twist 180 degrees.
+
+- Hot glue the wooden base to the underside of the frame, using as little hot glue as possible.
