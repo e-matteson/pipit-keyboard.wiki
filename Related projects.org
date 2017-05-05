@@ -1,0 +1,36 @@
+** Similar Projects
+
+*** Chording keyboards:
+Diy:
+
+- http://chorder.cs.vassar.edu/spiffchorder/forside
+- http://wearcam.org/septambic/
+- https://github.com/dodohand/dodohand
+- http://www.chordite.com/
+- http://www.instructables.com/id/Chording-Keyboard-BLE-and-USB/
+- https://hackaday.io/project/1386-neotype-haptic-computing
+
+
+Products:
+
+- http://www.in10did.com/
+- http://kee4.com/
+- http://www.tapwithus.com/
+- http://twiddler.tekgear.com/
+- http://www.alphagrips.com/
+- https://deskthority.net/wiki/BAT_Keyboard
+- https://en.wikipedia.org/wiki/Microwriter
+
+*** Firmware for traditional, non-chording keyboards:
+- https://github.com/tmk/tmk_keyboard
+- https://github.com/jackhumbert/qmk_firmware
+
+*** Stenotype software and hardware:
+- http://www.openstenoproject.org/
+- https://softhruf.love/
+
+*** Other cool keyboards:
+- https://github.com/adereth/dactyl-keyboard
+- https://github.com/technomancy/atreus
+- http://unikeyboard.io/
+- https://deskthority.net/wiki/ErgoDox

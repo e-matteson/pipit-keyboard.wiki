@@ -10,13 +10,261 @@
 
 There are four different types of mappings between chords and key sequences. Each is used for a different purpose and reacts differently when modifier keys are pressed at the same time.
 
-| mapping type | description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-|--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| =plain_key=  | Can be modified by any modifier. If any modifiers are pressed with the chord, the chord will still be recognized and both the key(s) and modifier(s) will be sent. The chord is defined in the =.kmap= file, and key sequence is defined in =settings.toml=.                                                                                                                                                                                                                                                                                                                                 |
-| =word=       | Can be modified only by wordmods. If =wordmod_capital= is pressed, the first letter of the word will be capitalized. If =wordmod_nospace= is pressed, the word will NOT be followed by a space. If any other modifier is pressed, the chord will not be recognized. The key sequence can contain only a limited set of keys (alphanumerics plus a few others). The chord is defined as a combination of existing =plain_key= mappings (eg. the chord for the word "an" is defined as the chord for "a" + the chord for "n"). Both the chord and key sequence are defined in =settings.toml=. |
-| =macro=      | Cannot be modified. If any modifiers are pressed with the chord, the chord will not be recognized. The chord is defined in the =.kmap= file, and the key sequence is defined in =settings.toml=.                                                                                                                                                                                                                                                                                                                                                                                             |
-| =command=    | Cannot be modified. These are used for calling functions in the firmware (eg. changing the layout, or turning on the LED). The chord is defined in the =.kmap= file, the name is defined in =settings.toml=, and the behavior is defined in =doCommand()= in =Pipit.cpp=.                                                                                                                                                                                                                                                                                                                    |
+*** plain_key
+Can be modified by any modifier. If any modifiers are pressed with the chord, the chord will still be recognized and both the key(s) and modifier(s) will be sent. The chord is defined in the =.kmap= file, and key sequence is defined in =settings.toml=.
 
-Note that the chord for a =macro= or =command= can explicitly include one of the switches that is, on its own, mapped to a modifier. This switch has no special meaning in the new mapping, and won't cause the modifier to be sent. The chord for a =word= or =plain_key= should not explicitly include any of the switches already mapped to modifiers.
+*** word
+Can be modified only by wordmods. If =wordmod_capital= is pressed, the first letter of the word will be capitalized. If =wordmod_nospace= is pressed, the word will NOT be followed by a space. If any other modifier is pressed, the chord will not be recognized.
 
 TODO describe anagram modifiers
+
+ The key sequence can contain only a limited set of keys (alphanumerics plus a few others). The chord is defined as a combination of existing =plain_key= mappings (eg. the chord for the word "an" is defined as the chord for "a" + the chord for "n"). Both the chord and key sequence are defined in =settings.toml=.
+
+*** macro
+Cannot be modified. If any modifiers are pressed with the chord, the chord will not be recognized.
+
+The chord is defined in the =.kmap= file, and the key sequence is defined in =settings.toml=.
+
+*** command
+Cannot be modified.
+
+These are used for calling functions in the firmware (eg. changing the layout, or turning on the LED). The chord is defined in the =.kmap= file, the name is defined in =settings.toml=, and the behavior is defined in =doCommand()= in =Pipit.cpp=.
+
+# Note that the chord for a =macro= or =command= can explicitly include one of the switches that is, on its own, mapped to a modifier. This switch has no special meaning in the new mapping, and won't cause the modifier to be sent. The chord for a =word= or =plain_key= should not explicitly include any of the switches already mapped to modifiers.
+
+** =.kmap= file description
+The =.kmap= file contains blocks that visually represent chords. In each block, the 1st line gives the name of the =plain_key=, =macro=, or =command= (as defined in =settings.toml=). The following lines show which switches must be pressed to trigger that =plain_key= / =macro= / =command=. The =*= symbols represent pressed switches and the =.= symbols represent un-pressed switches. Multiple blocks can be put on the same lines, in adjacent columns.
+
+There must be at least one blank line between blocks. There must not be any blank lines in the middle of a block. If there are multiple columns of blocks, there must be at least one whitespace character separating each of the names on the first line. Whitespace (other than newlines) within the lines of dots has no effect - it is allowed anywhere and required nowhere.
+
+Lines beginning with =#= are comments and will be ignored.
+
+You can give a block the name =blank_mapping= if it's not currently being used for a mapping, but you don't want to delete it or comment it out.
+
+# An emacs mode providing syntax highlighting for kmap files is available in =pipit-mode.el=.
+
+** Option descriptions
+The following options can be changed in =settings.toml=.
+
+*** board_name
+The microcontroller board being used.
+
+/"TEENSY_LC" or "FEATHER_M0_BLE"/
+
+*** row_pins                
+The names of the microcontroller pins connected to each row in the switch matrix.
+
+/a list of integers/
+
+*** column_pins
+The names of the microcontroller pins connected to each column in the switch matrix.
+
+/a list of integers/
+
+*** chord_delay
+How quickly all the switches in a chord must be pressed for them to be recognized as a single chord. Increase it if you often fail to press whole chords at once. Decrease it if you often type too quickly and accidentally combine separate presses into a single chord.
+
+/integer (milliseconds)/
+
+*** held_delay
+How long a switch must be held down for before it can be reused in future chords.
+
+/integer (milliseconds)/
+
+*** debounce_delay
+How long a switch must stay down (or up) to be considered a real press (or release), and not an accidental bounce.
+
+/integer (milliseconds)/
+
+*** enable_rgb_led
+If true, use a multi-color RGB LED as a status light.
+
+/true or false/
+
+*** enable_color_feedback
+If true, flash the LED when a unrecognized chord is typed.
+
+/true or false/
+
+*** rgb_led_pins            
+The names of the microcontroller pins connected to the red, green, and blue channels of the RGB LED, if it is enabled.
+
+/optional list of 3 integers/
+
+*** has_battery
+Whether this keyboard has a battery.
+
+/true or false/
+
+*** battery_level_pin
+The name of the microcontroller pin used to sense the battery voltage, if a battery is connected.
+
+/optional integer/
+
+*** debug_messages          
+How much debugging info to send over the serial connection. 0 means none.
+
+/0, 1, or 2/
+
+*** default_mode
+The path of the kmap file that describes the keyboard layout used in =default mode=.
+
+*** left_hand_mode
+The path of the kmap file that describes the keyboard layout used in =left_hand_mode=. This mode lets you type the alphabet using only the left half of the keyboard.
+
+*** kmap_format
+This describes the format of the chord blocks shown in the =.kmap= files. Each pair of numbers represents the row and column pin numbers of one switch. The number of switches on each line must match the number of dots on each line of the kmap blocks.
+
+
+/3-dimensional list of integers/
+** Explanation of timing options
+# For example, say pressing one switch sends "p", pressing another sends "h", and pressing them both at once sends "y". Now say you intend to type "ph", but don't quite release "p" until after you pressed "h". If the two presses overlap for longer than =HELD_DELAY=, you'll get "py"; if they overlap for less time, you'll get "ph".  This also means that if you want to type "y" a few times in a row, you can hold "p" and tap "h" a few times, instead of tapping both - as long as the time between taps is greater than =HELD_DELAY= and less than =REPEAT_DELAY=.
+
+This timing diagram shows a few examples switch-pressing scenarios, to illustrate the meanings of the different delay options. Assume that pressing one switch sends "p", pressing another sends "h", and pressing them both at once sends "y".
+
+Most of the delay timers reset every time a new switch is pressed or released. This reset is not explicitly shown in the diagrams unless the reset is relevant to that particular example.
+
+
+#+BEGIN_EXAMPLE
+keys    |
+sent:   |                 switches pressed:
+________|____________________________________________________________________________
+        |                 |-h----|
+   h    |
+        | debounce_delay  <...>
+________|____________________________________________________________________________
+        |                 |h|
+  (none)|
+        | debounce_delay  <...>
+________|____________________________________________________________________________
+        |                 |-h----------|
+        |                         |-p---|
+   y    |
+        | chord_delay     <..........>
+        | held_delay      <.........................>
+________|____________________________________________________________________________
+        |                 |-h------------------|
+        |                                 |-p---|
+  hp    |
+        | chord_delay     <..........>
+        | held_delay      <.........................>
+________|____________________________________________________________________________
+        |                 |-h----------------------------------|
+        |                                                 |-p---|
+  hy    |
+        | chord_delay     <..........>
+        | held_delay      <.........................>
+________|____________________________________________________________________________
+
+#+END_EXAMPLE
+
+
+There are some special cases where =held_delay= does not apply:
+- The =held_delay= does not apply to modifiers (eg. if you hold =shift= and then quickly press some other letters, the letters will always be capitalized.)
+- If you press a large chord and then quickly tap one of the switches in it, the entire chord will be re-sent after each tap.
+
+If you have trouble understanding some aspect of the timing settings, consider setting the delay options to very large values (>1 second) and trying out more scenarios.
+
+** How to change =plain_key= and =macro= definitions
+*** Set the key sequence
+ The names of each =plain_key= and =macro=, and the key sequences that will be sent when they are triggered, are defined in the =plain_keys= and =macros= sections in =settings.toml=. The name must be a string that does not contain whitespace or "#" (eg. "macro_save" ). The value must be a list of =[key, modifier]= lists, where =modifier= is either "0" or a string containing one or more of the following names separated by pipes (=|=):
+|-------------------+-------------------+-------------------+-----------------|
+| MODIFIERKEY_CTRL  | MODIFIERKEY_SHIFT | MODIFIERKEY_ALT   | MODIFIERKEY_GUI |
+
+and =key= is either "0" or a string containing exactly one of the following names:
+
+|-------------------+------------------+-------------------+-----------------|
+| KEY_A	           | KEY_B            | KEY_C	        | KEY_D           |
+| KEY_E	           | KEY_F	          | KEY_G	           | KEY_H           |
+| KEY_I	           | KEY_J	          | KEY_K	           | KEY_L           |
+| KEY_M	           | KEY_N	          | KEY_O	           | KEY_P           |
+| KEY_Q	           | KEY_R	          | KEY_S	           | KEY_T           |
+| KEY_U	           | KEY_V	          | KEY_W	           | KEY_X           |
+| KEY_Y	           | KEY_Z	          | KEY_1	           | KEY_2           |
+| KEY_3	           | KEY_4	          | KEY_5	           | KEY_6           |
+| KEY_7	           | KEY_8	          | KEY_9	           | KEY_0           |
+| KEY_ENTER	       | KEY_ESC	        | KEY_BACKSPACE	   | KEY_TAB         |
+| KEY_SPACE	       | KEY_MINUS	      | KEY_EQUAL	       | KEY_LEFT_BRACE  |
+| KEY_RIGHT_BRACE	 | KEY_BACKSLASH	  | KEY_NUMBER	      | KEY_SEMICOLON   |
+| KEY_QUOTE	       | KEY_TILDE	      | KEY_COMMA	       | KEY_PERIOD      |
+| KEY_SLASH	       | KEY_CAPS_LOCK	  | KEY_F1	          | KEY_F2          |
+| KEY_F3	          | KEY_F4	         | KEY_F5	          | KEY_F6          |
+| KEY_F7	          | KEY_F8	         | KEY_F9	          | KEY_F10         |
+| KEY_F11	         | KEY_F12	        | KEY_PRINTSCREEN	 | KEY_SCROLL_LOCK |
+| KEY_PAUSE	       | KEY_INSERT	     | KEY_HOME	        | KEY_PAGE_UP     |
+| KEY_DELETE	      | KEY_END	        | KEY_PAGE_DOWN	   | KEY_RIGHT       |
+| KEY_LEFT	        | KEY_DOWN	       | KEY_UP	          | KEY_NUM_LOCK    |
+| KEYPAD_SLASH	    | KEYPAD_ASTERIX	 | KEYPAD_MINUS	    | KEYPAD_PLUS     |
+| KEYPAD_ENTER	    | KEYPAD_1	       | KEYPAD_2	        | KEYPAD_3        |
+| KEYPAD_4	        | KEYPAD_5	       | KEYPAD_6	        | KEYPAD_7        |
+| KEYPAD_8	        | KEYPAD_9	       | KEYPAD_0	        | KEYPAD_PERIOD   |
+
+
+These values will be defined either by the Teensy Keyboard library or by =keycodes.h=.
+
+The maximum key sequence length for a =macro= or plain key is 127 keys.
+
+*** Set the chord
+The chords that must be pressed to trigger each =plain_key= and =macro= are defined in a =.kmap= file.
+
+Note that each of the 4 modifier keys must be mapped only to a single switch, not to a chord containing multiple switches. (This restriction should be removed soon.)
+
+** How to change =command= definitions
+
+You can create up to 256 different =command= mappings.
+
+*** Set the name
+The names of =command= s are defined in the =commands= list in =settings.toml=. Each name must be a string that starts with "command_" and contains only letters and underscores (eg. "command_delete_word").
+
+*** Set the chord
+Set the chord in the =.kmap= file, in the same way as you would set the chord for a =macro= or =plain_key=.
+
+*** Set the firmware behavior
+Modify the function =doCommand()= in =pipit-firmware/Pipit.cpp=. Add a case that matches the name of your new =command= in all-caps (eg. "COMMAND_DELETE_WORD") and does the thing you want.
+
+** How to change word definitions
+Words are defined in the =dictionary= list in =settings.toml=. Each entry in the =dictionary= contains pairs of keys and values:
+
+| key     | value type | optional? |
+|---------+------------+-----------|
+| word    | string     | no        |
+| anagram | 1 or 2     | yes       |
+| chord   | string     | yes       |
+
+*** =word=
+If only =word= is given, it will be used to construct both the key sequence that will be sent when the =word= is triggered, and the chord that will trigger it. =word= may contain the following characters, which affect either the key sequence and/or the chord:
+
+| character             | Effect on key sequence             | Effect on chord                                       |
+|-----------------------+------------------------------------+-------------------------------------------------------|
+| =a-z=, =0-9=, =space= | That character will be sent.       | The switch mapped to that plain_key will be included. |
+| =.=                   | The period key will be sent.       | None.                                                 |
+| ='=                   | The single quote key will be sent. | None.                                                 |
+| =<=                   | The =backspace= key will be sent.  | None.                                                 |
+|                       |                                    |                                                       |
+
+Sending the backspace key is useful for suffix changes, like "create" to "creation".
+
+*** =chord=
+If =chord= is given, then the letters in =chord= will be used to construct the chord (instead of using the letters in =word=). This feature can also be used like a stenographic 'brief', to use small chords for common words that would otherwise have big, awkward chords (like pressing "dif" to type "different").
+
+=chord= may contain only letters, numbers, spaces:
+
+| character             | Effect on key sequence             | Effect on chord                                       |
+|-----------------------+------------------------------------+-------------------------------------------------------|
+| =a-z=, =0-9=, =space= | That character will be sent.       | The switch mapped to that character will be included. |
+
+*** =anagram=
+If =anagram= is given, it means that this word's chord would conflict with that of another word in the dictionary (probably because the words are anagrams). So, in order to type this word, you must press either the first or second anagram modifier along with the chord.
+# or could conflict with some other type of mapping...
+
+Both =word= and =chord= can contain letters, numbers and spaces, and ==as well as the special characters in the table below. The constructed chord will be the combination of all the switches mapped to each letter (=plain_key=) in the string, pressed all at once. In addition, the following special characters have special meanings:
+
+| character | meaning                                                                                                                                                           |
+|-----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| =.=       | The period key will be sent, but not included in the chord.                                                                                                       |
+| ='=       | The single quote key will be sent, but not included in the chord.                                                                                                 |
+| =<=       | The =backspace= key will be sent, but not included in the chord. (This is useful for suffix changes like "create" to "creation")                         |
+
+
+
+# The maximum =word= length is 255 letters. # TODO is that still true?
