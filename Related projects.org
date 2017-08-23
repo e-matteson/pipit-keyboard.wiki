@@ -1,18 +1,20 @@
-** Similar Projects
+# TODO https://geektimes.ru/post/258534/
 
-*** Chording keyboards:
+** Chording keyboards:
 Diy:
 
 - http://chorder.cs.vassar.edu/spiffchorder/forside
+- https://github.com/trebb/nan-15
 - http://wearcam.org/septambic/
 - https://github.com/dodohand/dodohand
 - http://www.chordite.com/
 - http://www.instructables.com/id/Chording-Keyboard-BLE-and-USB/
 - https://hackaday.io/project/1386-neotype-haptic-computing
+- https://hackaday.io/project/21657-sotto-a-silent-one-handed-modular-keyset
 
 
 Products:
-
+- velotype
 - http://www.in10did.com/
 - http://kee4.com/
 - http://www.tapwithus.com/
@@ -21,16 +23,26 @@ Products:
 - https://deskthority.net/wiki/BAT_Keyboard
 - https://en.wikipedia.org/wiki/Microwriter
 
-*** Firmware for traditional, non-chording keyboards:
+** Firmware for traditional, non-chording keyboards:
 - https://github.com/tmk/tmk_keyboard
 - https://github.com/jackhumbert/qmk_firmware
+- http://blog.seethis.link/2017/06/29/split-firmware-configuration.html
 
-*** Stenotype software and hardware:
+** Stenotype software and hardware:
 - http://www.openstenoproject.org/
 - https://softhruf.love/
 
-*** Other cool keyboards:
+** Other cool keyboards:
 - https://github.com/adereth/dactyl-keyboard
 - https://github.com/technomancy/atreus
 - http://unikeyboard.io/
 - https://deskthority.net/wiki/ErgoDox
+- http://www.instructables.com/id/Hemisphere-Keyboard/
+- Mitosis: https://www.reddit.com/r/MechanicalKeyboards/comments/66588f/wireless_split_qmk_mitosis/dgg1jth/?st=j5px68kl&sh=4cee73c5
+- https://www.reddit.com/r/MechanicalKeyboards/comments/6psa7j/photos_1st_prototype_of_my_keyboard_wip/
+- https://www.reddit.com/user/_spindle
+- https://www.reddit.com/r/MechanicalKeyboards/comments/6vcnhx/modification_wip_split_keyboard_with_3ds/
+- geekhack user oobly
+- mini-dox
+- nyquist
+- preonic
