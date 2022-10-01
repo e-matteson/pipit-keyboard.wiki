@@ -11,7 +11,18 @@ Diy:
 - http://www.instructables.com/id/Chording-Keyboard-BLE-and-USB/
 - https://hackaday.io/project/1386-neotype-haptic-computing
 - https://hackaday.io/project/21657-sotto-a-silent-one-handed-modular-keyset
-
+- https://github.com/kqr/qweyboard
+- https://www.hackpretty.com/blog/sotto
+- https://www.youtube.com/watch?v=GGNV3bmZrdg
+- https://www.youtube.com/watch?v=DJ65zWpcAhI
+- https://www.youtube.com/watch?v=eGhGz89KQK4
+- https://hackaday.io/project/20870-two-handed-chording-keyboard
+- https://www.gboards.ca/product/ginni
+- https://github.com/ibnteo/kladenets
+- oskar braille keyboard: https://oskar.ddns.mobi/
+- michela system (piano kb, velotype-like): http://xahlee.info/kbd/michela_chorded_keyboard.html
+- juni (12-key grid, 1-handed): https://wiki.xxiivv.com/site/juni.html
+  
 
 Products:
 - velotype
@@ -29,12 +40,24 @@ Products:
 - http://blog.seethis.link/2017/06/29/split-firmware-configuration.html
 
 ** Stenotype software and hardware:
-- http://www.openstenoproject.org/
+- http://www.openstenoproject.org/, https://www.artofchording.com/
 - https://softhruf.love/
+- https://www.crowdsupply.com/open-steno-project/stenosaurus
+- https://github.com/openstenoproject/plover/wiki/Supported-Hardware#dedicated-machines-designed-for-use-with-plover
+- https://geekhack.org/index.php?topic=91352.0
+- georgi (inlcudes non-steno chorded qwerty): https://www.gboards.ca/product/georgi, http://docs.gboards.ca/Unboxing-Georgi
 
+- stenomod https://stenomod.blogspot.com/
+- kinglet https://sites.google.com/site/ploverdoc/kinglet-a-letter-based-stenotype-system
+- jackdaw https://sites.google.com/site/ploverdoc/jackdaw, inspired by: https://www.google.com/patents/US3970185
 ** Other cool keyboards:
-- https://github.com/adereth/dactyl-keyboard
-- https://github.com/technomancy/atreus
+- Kinesis
+- Maltron
+- Datahand
+- Dodohand https://github.com/dodohand/dodohand
+- dactyl https://github.com/adereth/dactyl-keyboard, https://adereth.github.io/blog/2015/11/19/clojure-slash-conj-talk-on-3d-printing-keyboards/
+- atreus https://github.com/technomancy/atreus
+- somebody's split atreus? https://imgur.com/a/O0ym1
 - http://unikeyboard.io/
 - https://deskthority.net/wiki/ErgoDox
 - http://www.instructables.com/id/Hemisphere-Keyboard/
@@ -46,3 +69,98 @@ Products:
 - mini-dox
 - nyquist
 - preonic
+- gergo: https://www.gboards.ca/product/gergo
+- butter stick 20%: https://www.gboards.ca/product/butter-stick-limited-edition
+- ergowarp (fancy shape, modeling finger mvmt): https://github.com/pseudoku/ErgoWarp
+- lalboard (adjustable 3d printed datahand clone): https://github.com/JesusFreke/lalboard 
+- split arcade (dactyl + trackball): https://github.com/sbabborello/qmk_firmware/tree/master/keyboards/SplitArcade 
+- microwriter clone: https://www.reddit.com/r/MechanicalKeyboards/comments/b0363t/photos_quirkey_3d_printed_chording_keyboard/
+- bengler chorderoy: http://bengler.no/chorder
+
+  
+
+
+- https://www.reddit.com/r/ErgoMechKeyboards/
+- https://www.reddit.com/user/eu_calyn
+- https://www.reddit.com/user/bakingpy
+- https://www.reddit.com/r/MechanicalKeyboards/comments/71f4j0/dactylmanuform_keyboard/
+- http://www.billybuerger.com/pub/Protoboard3/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/73qep6/photos_designed_an_ergo_gamepad/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7ba182/first_post_first_wireless_split_mech_first_artisan/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7bfuer/photos_dodecahedron_keyboard/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7g54l8/dichotomy_wireless_combined_keyboardmouse/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7gzpe6/photos_testing_my_new_40_3d_split_layout/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/71f4j0/dactylmanuform_keyboard/
+- https://www.kickstarter.com/projects/1090732691/dichotomy-keyboard-and-mouse
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7j7up4/honeysplit_my_endgame_of_the_month/
+- https://imgur.com/a/VH2PK
+- http://romly.com/archives/2018/01/inss40_3dprint_en.html
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7odlf0/dactylmanuform_prints_theyre_done/
+- https://www.crowdsupply.com/multiplxd/axios-keyboard
+- https://geekhack.org/index.php?topic=67467.msg1585803#msg1585803
+- https://geekhack.org/index.php?topic=43709.0
+- https://www.reddit.com/r/MechanicalKeyboards/comments/41usdw/i_designed_and_3d_printed_an_ergonomic_split/
+- double-action https://hackaday.io/project/20665-double-action-keyboard
+- https://imgur.com/a/xmU4A
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7vex2w/gb_two_weeks_left_to_get_your_zen_the_budget_rgb/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7wawq7/i_call_it_the_wedge/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7xjmom/my_3d_printed_split_ortholinear_keyboard_with/
+- dactyl manuform: https://geekhack.org/index.php?topic=88576.0
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7yvkzb/photosi_liked_my_dactyl_manuform_so_much_i_made/
+- spindle's unifying stuff: https://geekhack.org/index.php?topic=90726.0
+- modular keyboard: https://geekhack.org/index.php?topic=88128.0
+- https://promethium.keyboard.id/
+- https://geekhack.org/index.php?topic=90457.0
+- 30% ortholinear dvorak keyboard https://geekhack.org/index.php?topic=90734.0
+- multi-fn re-lengendables: https://geekhack.org/index.php?topic=82868.0
+- https://www.reddit.com/r/MechanicalKeyboards/comments/80i8xa/my_new_chimera_ortho/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/82r9pg/custom_ergonomic_mechanical_keyboard_z52/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/82o80n/photos_little_dilly_in_the_snow/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/8bauoz/help_kissboard_a_wireless_split_mitosis_stepchild/
+** Unsorted
+- https://www.reddit.com/r/MechanicalKeyboards/comments/7xgnjt/prototype_programmable_media_keyboard
+- https://www.youtube.com/watch?v=ZPc1X_WpiRA
+- https://www.indiegogo.com/projects/lionpaw-computer-gadget#/
+- http://shortcut.gg/
+- https://www.yogitype.com/en/
+- http://frogpad.com/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/8i2twe/ergotravel_2_bluemicro_wireless_split_keyboard/
+- https://www.reddit.com/r/MechanicalKeyboards/comments/8hye1a/40_split_wireless_goodness/
+- orbitouch
+*** hackaday dump
+https://hackaday.io/project/448-ergo60-keyboard
+https://hackaday.io/project/3383-geiger-code-chorded-keyboard
+https://hackaday.io/project/7370-myhackit
+https://hackaday.io/project/7370-myhackit
+https://hackaday.io/project/1321-keychange
+https://hackaday.io/project/10745-braille-keyboard-for-the-blind
+https://hackaday.io/project/2655-the-gauntlet
+https://hackaday.io/project/7254-one-handed-keymouse
+*** 1-hand H-A-D instructable
+*** 1-hand old dude
+https://www.reddit.com/r/shorthand/comments/3ul9y3/quest_for_a_fully_deterministic_keyboard/
+*** diverge
+*** ergodox
+*** 3-way split wireless thing
+
+https://imgur.com/a/obCG2
+https://www.reddit.com/user/_spindle
+
+*** let's split
+
+https://www.reddit.com/r/MechanicalKeyboards/comments/4v51co/lets_split_the_build_guide/
+
+***
+*** matrix circuit
+
+http://blog.komar.be/how-to-make-a-keyboard-the-matrix/
+
+*** geeckhack stuff and other
+
+
+*** MISC
+pitman in latex: https://www.tug.org/tugboat/tb30-3/tb96sarman.pdf
+*** medium 24 key https://medium.com/@tartavull/thor-your-next-keyboard-20b9ce7dd2b1#.teswf1hdw
+** layout optimization
+- http://sangaline.com/post/finding-an-optimal-keyboard-layout-for-swype/
+- Martin Krzywinski
